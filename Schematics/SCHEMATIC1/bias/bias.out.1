@@ -1,0 +1,131 @@
+
+**** 12/09/24 14:27:23 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ c:\cadence\mantoiu_adrian_432c-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "bias.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\Users\Adrian\AppData\Roaming\SPB_16.6\cdssetup\OrCAD_PSpice\17.2.0\PSpice.ini file:
+.lib "nomd.lib" 
+
+*Analysis directives: 
+.AC DEC 10 10Hz 100G
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC1.net" 
+
+
+
+**** INCLUDING SCHEMATIC1.net ****
+* source MANTOIU_ADRIAN_432C
+R_R1         GND VIN  150k TC=0,0 
+R_R2         N14465 N14469  68 TC=0,0 
+R_R3         N14581 N14469  68 TC=0,0 
+R_R4         -VCC N14744  68 TC=0,0 
+R_R5         -VCC N14757  68 TC=0,0 
+R_R7         N23381 N14843  2k TC=0,0 
+R_R9         N19167 N15137  10 TC=0,0 
+R_R10         N15400 VCC  330 TC=0,0 
+D_D1         VCC N15965 D1N4148_1 
+D_D2         N15965 N16000 D1N4148_1 
+R_R11         GND N16000  330 TC=0,0 
+R_R12         N16126 VCC  68 TC=0,0 
+R_R13         N15178 N16180  100 TC=0,0 
+R_R15         GND N16756  10 TC=0,0 
+Q_Q1         N14585 VIN N14465 BC856B 
+Q_Q2         N14595 N14843 N14581 BC856B 
+Q_Q3         N14469 N16000 N15400 BC856B 
+Q_Q4         N16301 N16000 N16126 BC856B 
+Q_Q5         N21761 N15178 VOUT BC856B 
+Q_Q6         N14595 N14595 N14757 BC846B 
+Q_Q7         N14585 N14595 N14744 BC846B 
+Q_Q8         N15178 N14585 N15137 BC846B 
+Q_Q9         N16301 N16180 N15178 BC846B 
+Q_Q10         VCC N16301 VOUT BC846B 
+R_R16         -VCC N19167  10 TC=0,0 
+R_R17         N16180 N16301  100 TC=0,0 
+C_C1         VOUT N16756  47p  TC=0,0 
+R_R19         N23083 N21761  1k TC=0,0 
+R_R20         -VCC N23083  820 TC=0,0 
+C_C3         GND N23385  10u  TC=0,0 
+R_R21         N23385 N23381  3.9k TC=0,0 
+R_R22         N14843 N23763  15k TC=0,0 
+R_R23         N23763 VOUT  5.6k TC=0,0 
+C_C4         N16301 VCC  1n  TC=0,0 
+V_V1         VIN GND  AC 50m
++SIN 0 50m 1k 0 0 0
+V_V2         VCC GND 11Vdc
+V_V3         GND -VCC 11Vdc
+
+**** RESUMING bias.cir ****
+.END
+
+ERROR(ORPSIM-15142): Node GND is floating
+
+ERROR(ORPSIM-15142): Node VIN is floating
+
+ERROR(ORPSIM-15142): Node N14465 is floating
+
+ERROR(ORPSIM-15142): Node N14469 is floating
+
+ERROR(ORPSIM-15142): Node N14581 is floating
+
+ERROR(ORPSIM-15142): Node -VCC is floating
+
+ERROR(ORPSIM-15142): Node N14744 is floating
+
+ERROR(ORPSIM-15142): Node N14757 is floating
+
+ERROR(ORPSIM-15142): Node N23381 is floating
+
+ERROR(ORPSIM-15142): Node N14843 is floating
+
+ERROR(ORPSIM-15142): Node N19167 is floating
+
+ERROR(ORPSIM-15142): Node N15137 is floating
+
+ERROR(ORPSIM-15142): Node N15400 is floating
+
+ERROR(ORPSIM-15142): Node VCC is floating
+
+ERROR(ORPSIM-15142): Node N15965 is floating
+
+ERROR(ORPSIM-15142): Node N16000 is floating
+
+ERROR(ORPSIM-15142): Node N16126 is floating
+
+ERROR(ORPSIM-15142): Node N15178 is floating
+
+ERROR(ORPSIM-15142): Node N16180 is floating
+
+ERROR(ORPSIM-15142): Node N16756 is floating
+
+ERROR(ORPSIM-15142): Node N14585 is floating
+
+ERROR(ORPSIM-15142): Node N14595 is floating
+
+ERROR(ORPSIM-15142): Node N16301 is floating
+
+ERROR(ORPSIM-15142): Node N21761 is floating
+
+ERROR(ORPSIM-15142): Node VOUT is floating
+
+ERROR(ORPSIM-15142): Node N23083 is floating
+
+ERROR(ORPSIM-15142): Node N23385 is floating
+
+ERROR(ORPSIM-15142): Node N23763 is floating
+

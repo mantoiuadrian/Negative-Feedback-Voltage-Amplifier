@@ -1,0 +1,541 @@
+
+**** 12/09/24 14:39:27 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ c:\cadence\mantoiu_adrian_432c-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     CIRCUIT DESCRIPTION
+
+
+******************************************************************************
+
+
+
+
+** Creating circuit file "bias.cir" 
+** WARNING: THIS AUTOMATICALLY GENERATED FILE MAY BE OVERWRITTEN BY SUBSEQUENT SIMULATIONS
+
+*Libraries: 
+* Profile Libraries :
+* Local Libraries :
+* From [PSPICE NETLIST] section of C:\Users\Adrian\AppData\Roaming\SPB_16.6\cdssetup\OrCAD_PSpice\17.2.0\PSpice.ini file:
+.lib "nomd.lib" 
+
+*Analysis directives: 
+.AC DEC 10 10Hz 100G
+.TEMP 0 27 50 70 
+.OPTIONS ADVCONV
+.PROBE64 V(alias(*)) I(alias(*)) W(alias(*)) D(alias(*)) NOISE(alias(*)) 
+.INC "..\SCHEMATIC1.net" 
+
+
+
+**** INCLUDING SCHEMATIC1.net ****
+* source MANTOIU_ADRIAN_432C
+R_R1         0 VIN  150k TC=0,0 
+R_R2         N14465 N14469  68 TC=0,0 
+R_R3         N14581 N14469  68 TC=0,0 
+R_R4         -VCC N14744  68 TC=0,0 
+R_R5         -VCC N14757  68 TC=0,0 
+R_R7         N23381 N14843  2k TC=0,0 
+R_R9         N19167 N15137  10 TC=0,0 
+R_R10         N15400 VCC  330 TC=0,0 
+D_D1         VCC N15965 D1N4148_1 
+D_D2         N15965 N16000 D1N4148_1 
+R_R11         0 N16000  330 TC=0,0 
+R_R12         N16126 VCC  68 TC=0,0 
+R_R13         N15178 N16180  100 TC=0,0 
+R_R15         0 N16756  10 TC=0,0 
+Q_Q1         N14585 VIN N14465 BC856B 
+Q_Q2         N14595 N14843 N14581 BC856B 
+Q_Q3         N14469 N16000 N15400 BC856B 
+Q_Q4         N16301 N16000 N16126 BC856B 
+Q_Q5         N21761 N15178 VOUT BC856B 
+Q_Q6         N14595 N14595 N14757 BC846B 
+Q_Q7         N14585 N14595 N14744 BC846B 
+Q_Q8         N15178 N14585 N15137 BC846B 
+Q_Q9         N16301 N16180 N15178 BC846B 
+Q_Q10         VCC N16301 VOUT BC846B 
+R_R16         -VCC N19167  10 TC=0,0 
+R_R17         N16180 N16301  100 TC=0,0 
+C_C1         VOUT N16756  47p  TC=0,0 
+R_R19         N23083 N21761  1k TC=0,0 
+R_R20         -VCC N23083  820 TC=0,0 
+C_C3         0 N23385  10u  TC=0,0 
+R_R21         N23385 N23381  3.9k TC=0,0 
+R_R22         N14843 N23763  15k TC=0,0 
+R_R23         N23763 VOUT  5.6k TC=0,0 
+C_C4         N16301 VCC  1n  TC=0,0 
+V_V1         VIN 0  AC 50m
++SIN 0 50m 1k 0 0 0
+V_V2         VCC 0 11Vdc
+V_V3         0 -VCC 11Vdc
+
+**** RESUMING bias.cir ****
+.END
+
+**** 12/09/24 14:39:27 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ c:\cadence\mantoiu_adrian_432c-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     Diode MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               D1N4148_1       
+          IS    2.682000E-09 
+           N    1.836        
+         ISR    1.565000E-09 
+         IKF     .04417      
+          BV  100            
+         IBV  100.000000E-06 
+          RS     .5664       
+          TT   11.540000E-09 
+         CJO    4.000000E-12 
+          VJ     .5          
+           M     .3333       
+
+
+**** 12/09/24 14:39:27 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ c:\cadence\mantoiu_adrian_432c-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     BJT MODEL PARAMETERS
+
+
+******************************************************************************
+
+
+
+
+               BC856B          BC846B          
+               PNP             NPN             
+       LEVEL    1               1            
+          IS  336.700000E-15    7.049000E-15 
+          BF  277.7           279.1          
+          NF    1               1            
+         VAF   62.37           62.37         
+         IKF     .1686           .2201       
+         ISE    1.966000E-12   59.160000E-15 
+          NE    2.123           1.81         
+          BR    7.16            3.816        
+          NR    1               1            
+         IKR    9.677           1.859        
+         ISC  196.000000E-12   16.170000E-15 
+          NC    1.815           2.394        
+          NK     .545            .6305       
+         ISS    0               0            
+          RE    0               0            
+          RC    2.891           1.508        
+         CJE    8.397000E-12    9.485000E-12 
+         VJE     .5              .5          
+         MJE     .3865           .3333       
+         CJC   11.510000E-12    7.287000E-12 
+         VJC     .5              .5          
+         MJC     .3626           .3333       
+        XCJC    1               1            
+         CJS    0               0            
+         VJS     .75             .75         
+          TF  605.900000E-12  664.000000E-12 
+         XTF   23.02          147            
+         VTF   10              10            
+         ITF    2.133           4.664        
+          TR   10.000000E-09   10.000000E-09 
+         XTB    1.5             1.5          
+          KF    0               0            
+          AF    1               1            
+          CN    2.2             2.42         
+           D     .52             .87         
+
+
+**** 12/09/24 14:39:27 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ c:\cadence\mantoiu_adrian_432c-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     TEMPERATURE-ADJUSTED VALUES      TEMPERATURE =    0.000 DEG C
+
+
+******************************************************************************
+
+
+
+
+ **** DIODE MODEL PARAMETERS
+
+                  D1N4148_1   
+
+         IS        2.281E-10  
+         VJ        5.690E-01  
+        CJO        3.802E-12  
+         RS        5.664E-01  
+        IKF        4.417E-02  
+         BV        1.000E+02  
+
+
+ **** BJT MODEL PARAMETERS
+
+                   BC856B         BC846B     
+
+         BF        2.411E+02      2.423E+02  
+        ISE        2.687E-13      5.594E-15  
+        VJE        5.690E-01      5.690E-01  
+        CJE        7.914E-12      9.015E-12  
+         RE        0.000E+00      0.000E+00  
+         RB        0.000E+00      0.000E+00  
+         BR        6.216E+00      3.313E+00  
+        ISC        1.866E-11      2.814E-15  
+        VJC        5.690E-01      5.690E-01  
+        CJC        1.089E-11      6.926E-12  
+         RC        2.891E+00      1.508E+00  
+        RBM        0.000E+00      0.000E+00  
+         IS        3.648E-15      7.638E-17  
+        ISS        0.000E+00      0.000E+00  
+        VJS        7.965E-01      7.965E-01  
+        CJS        0.000E+00      0.000E+00  
+      GAMMA        1.000E-11      1.000E-11  
+        RCO        0.000E+00      0.000E+00  
+         VO        1.000E+01      1.000E+01  
+
+
+**** 12/09/24 14:39:27 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ c:\cadence\mantoiu_adrian_432c-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     SMALL SIGNAL BIAS SOLUTION       TEMPERATURE =    0.000 DEG C
+
+
+******************************************************************************
+
+
+
+ NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE
+
+
+(  VCC)   11.0000  (  VIN)    0.0000  ( -VCC)  -11.0000  ( VOUT)    -.1000      
+
+(N14465)     .6275 (N14469)     .7351 (N14581)     .6353 (N14585)   -9.6178     
+
+(N14595)  -10.1810 (N14744)  -10.9010 (N14757)  -10.9010 (N14843)     .0098     
+
+(N15137)  -10.4090 (N15178)    -.8330 (N15400)    9.9895 (N15965)   10.1730     
+
+(N16000)    9.3460 (N16126)   10.0270 (N16180)    -.0771 (N16301)     .6815     
+
+(N16756)    0.0000 (N19167)  -10.7040 (N21761)    -.1247 (N23083)   -6.1001     
+
+(N23381)     .0098 (N23385)     .0098 (N23763)    -.0702 
+
+
+
+
+    VOLTAGE SOURCE CURRENTS
+    NAME         CURRENT
+
+    V_V1         5.794E-06
+    V_V2        -6.678E-02
+    V_V3        -3.846E-02
+
+    TOTAL POWER DISSIPATION   1.16E+00  WATTS
+
+
+**** 12/09/24 14:39:27 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ c:\cadence\mantoiu_adrian_432c-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     TEMPERATURE-ADJUSTED VALUES      TEMPERATURE =   27.000 DEG C
+
+
+******************************************************************************
+
+
+
+
+ **** DIODE MODEL PARAMETERS
+
+                  D1N4148_1                  
+
+         IS        2.682E-09  
+         VJ        5.000E-01  
+        CJO        4.000E-12  
+         RS        5.664E-01  
+        IKF        4.417E-02  
+         BV        1.000E+02  
+
+
+ **** BJT MODEL PARAMETERS
+
+                   BC856B         BC846B     
+
+         BF        2.777E+02      2.791E+02  
+        ISE        1.966E-12      5.916E-14  
+        VJE        5.000E-01      5.000E-01  
+        CJE        8.397E-12      9.485E-12  
+         RE        0.000E+00      0.000E+00  
+         RB        0.000E+00      0.000E+00  
+         BR        7.160E+00      3.816E+00  
+        ISC        1.960E-10      1.617E-14  
+        VJC        5.000E-01      5.000E-01  
+        CJC        1.151E-11      7.287E-12  
+         RC        2.891E+00      1.508E+00  
+        RBM        0.000E+00      0.000E+00  
+         IS        3.367E-13      7.049E-15  
+        ISS        0.000E+00      0.000E+00  
+        VJS        7.500E-01      7.500E-01  
+        CJS        0.000E+00      0.000E+00  
+      GAMMA        1.000E-11      1.000E-11  
+        RCO        0.000E+00      0.000E+00  
+         VO        1.000E+01      1.000E+01  
+
+
+**** 12/09/24 14:39:27 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ c:\cadence\mantoiu_adrian_432c-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     SMALL SIGNAL BIAS SOLUTION       TEMPERATURE =   27.000 DEG C
+
+
+******************************************************************************
+
+
+
+ NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE
+
+
+(  VCC)   11.0000  (  VIN)    0.0000  ( -VCC)  -11.0000  ( VOUT)    -.0858      
+
+(N14465)     .5718 (N14469)     .6767 (N14581)     .5782 (N14585)   -9.6825     
+
+(N14595)  -10.2280 (N14744)  -10.9020 (N14757)  -10.9020 (N14843)     .0083     
+
+(N15137)  -10.4330 (N15178)    -.7755 (N15400)   10.0090 (N15965)   10.2100     
+
+(N16000)    9.4198 (N16126)   10.0510 (N16180)    -.0616 (N16301)     .6549     
+
+(N16756)    0.0000 (N19167)  -10.7170 (N21761)    -.1104 (N23083)   -6.0937     
+
+(N23381)     .0083 (N23385)     .0083 (N23763)    -.0602 
+
+
+
+
+    VOLTAGE SOURCE CURRENTS
+    NAME         CURRENT
+
+    V_V1         4.903E-06
+    V_V2        -6.575E-02
+    V_V3        -3.720E-02
+
+    TOTAL POWER DISSIPATION   1.13E+00  WATTS
+
+
+**** 12/09/24 14:39:27 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ c:\cadence\mantoiu_adrian_432c-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     TEMPERATURE-ADJUSTED VALUES      TEMPERATURE =   50.000 DEG C
+
+
+******************************************************************************
+
+
+
+
+ **** DIODE MODEL PARAMETERS
+
+                  D1N4148_1                  
+
+         IS        1.597E-08  
+         VJ        4.404E-01  
+        CJO        4.171E-12  
+         RS        5.664E-01  
+        IKF        4.417E-02  
+         BV        1.000E+02  
+
+
+ **** BJT MODEL PARAMETERS
+
+                   BC856B         BC846B     
+
+         BF        3.102E+02      3.118E+02  
+        ISE        8.235E-12      3.236E-13  
+        VJE        4.404E-01      4.404E-01  
+        CJE        8.814E-12      9.891E-12  
+         RE        0.000E+00      0.000E+00  
+         RB        0.000E+00      0.000E+00  
+         BR        7.999E+00      4.263E+00  
+        ISC        1.067E-09      5.687E-14  
+        VJC        4.404E-01      4.404E-01  
+        CJC        1.205E-11      7.599E-12  
+         RC        2.891E+00      1.508E+00  
+        RBM        0.000E+00      0.000E+00  
+         IS        8.913E-12      1.866E-13  
+        ISS        0.000E+00      0.000E+00  
+        VJS        7.095E-01      7.095E-01  
+        CJS        0.000E+00      0.000E+00  
+      GAMMA        1.000E-11      1.000E-11  
+        RCO        0.000E+00      0.000E+00  
+         VO        1.000E+01      1.000E+01  
+
+
+**** 12/09/24 14:39:27 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ c:\cadence\mantoiu_adrian_432c-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     SMALL SIGNAL BIAS SOLUTION       TEMPERATURE =   50.000 DEG C
+
+
+******************************************************************************
+
+
+
+ NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE
+
+
+(  VCC)   11.0000  (  VIN)    0.0000  ( -VCC)  -11.0000  ( VOUT)    -.0757      
+
+(N14465)     .5238 (N14469)     .6265 (N14581)     .5293 (N14585)   -9.7364     
+
+(N14595)  -10.2700 (N14744)  -10.9030 (N14757)  -10.9030 (N14843)     .0073     
+
+(N15137)  -10.4520 (N15178)    -.7284 (N15400)   10.0270 (N15965)   10.2420     
+
+(N16000)    9.4839 (N16126)   10.0710 (N16180)    -.0506 (N16301)     .6294     
+
+(N16756)    0.0000 (N19167)  -10.7260 (N21761)    -.1004 (N23083)   -6.0892     
+
+(N23381)     .0073 (N23385)     .0073 (N23763)    -.0531 
+
+
+
+
+    VOLTAGE SOURCE CURRENTS
+    NAME         CURRENT
+
+    V_V1         4.294E-06
+    V_V2        -6.496E-02
+    V_V3        -3.622E-02
+
+    TOTAL POWER DISSIPATION   1.11E+00  WATTS
+
+
+**** 12/09/24 14:39:27 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ c:\cadence\mantoiu_adrian_432c-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     TEMPERATURE-ADJUSTED VALUES      TEMPERATURE =   70.000 DEG C
+
+
+******************************************************************************
+
+
+
+
+ **** DIODE MODEL PARAMETERS
+
+                  D1N4148_1                  
+
+         IS        6.245E-08  
+         VJ        3.880E-01  
+        CJO        4.322E-12  
+         RS        5.664E-01  
+        IKF        4.417E-02  
+         BV        1.000E+02  
+
+
+ **** BJT MODEL PARAMETERS
+
+                   BC856B         BC846B     
+
+         BF        3.395E+02      3.412E+02  
+        ISE        2.447E-11      1.179E-12  
+        VJE        3.880E-01      3.880E-01  
+        CJE        9.180E-12      1.025E-11  
+         RE        0.000E+00      0.000E+00  
+         RB        0.000E+00      0.000E+00  
+         BR        8.752E+00      4.665E+00  
+        ISC        3.872E-09      1.479E-13  
+        VJC        3.880E-01      3.880E-01  
+        CJC        1.252E-11      7.873E-12  
+         RC        2.891E+00      1.508E+00  
+        RBM        0.000E+00      0.000E+00  
+         IS        1.090E-10      2.281E-12  
+        ISS        0.000E+00      0.000E+00  
+        VJS        6.738E-01      6.738E-01  
+        CJS        0.000E+00      0.000E+00  
+      GAMMA        1.000E-11      1.000E-11  
+        RCO        0.000E+00      0.000E+00  
+         VO        1.000E+01      1.000E+01  
+
+
+**** 12/09/24 14:39:27 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ c:\cadence\mantoiu_adrian_432c-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     SMALL SIGNAL BIAS SOLUTION       TEMPERATURE =   70.000 DEG C
+
+
+******************************************************************************
+
+
+
+ NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE     NODE   VOLTAGE
+
+
+(  VCC)   11.0000  (  VIN)    0.0000  ( -VCC)  -11.0000  ( VOUT)    -.0682      
+
+(N14465)     .4816 (N14469)     .5824 (N14581)     .4865 (N14585)   -9.7826     
+
+(N14595)  -10.3060 (N14744)  -10.9040 (N14757)  -10.9050 (N14843)     .0066     
+
+(N15137)  -10.4680 (N15178)    -.6883 (N15400)   10.0420 (N15965)   10.2700     
+
+(N16000)    9.5405 (N16126)   10.0890 (N16180)    -.0423 (N16301)     .6057     
+
+(N16756)    0.0000 (N19167)  -10.7340 (N21761)    -.0928 (N23083)   -6.0858     
+
+(N23381)     .0066 (N23385)     .0066 (N23763)    -.0478 
+
+
+
+
+    VOLTAGE SOURCE CURRENTS
+    NAME         CURRENT
+
+    V_V1         3.847E-06
+    V_V2        -6.432E-02
+    V_V3        -3.541E-02
+
+    TOTAL POWER DISSIPATION   1.10E+00  WATTS
+
+
+
+          JOB CONCLUDED
+
+**** 12/09/24 14:39:27 ******* PSpice Lite (March 2016) ******* ID# 10813 ****
+
+ ** Profile: "SCHEMATIC1-bias"  [ c:\cadence\mantoiu_adrian_432c-pspicefiles\schematic1\bias.sim ] 
+
+
+ ****     JOB STATISTICS SUMMARY
+
+
+******************************************************************************
+
+
+
+  Total job time (using Solver 1)   =         .09
+
